@@ -1,0 +1,26 @@
+frontend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/abdallauno1/mini-netflix-frontend
+    tag: latest
+    pullPolicy: IfNotPresent
+  containerPort: 5173
+
+backend:
+  replicaCount: 1
+  image:
+    repository: ghcr.io/abdallauno1/mini-netflix-backend
+    tag: latest
+    pullPolicy: IfNotPresent
+  containerPort: 8000
+
+secrets:
+  jwtSecret: "change-me"
+
+ingress:
+  enabled: true
+  className: nginx
+  host: mini.local
+  annotations:
+    nginx.ingress.kubernetes.io/use-regex: "true"
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
